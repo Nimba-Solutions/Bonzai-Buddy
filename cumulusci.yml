@@ -1,0 +1,28 @@
+minimum_cumulusci_version: '3.78.0'
+project:
+    name: Bonzai-Buddy
+    package:
+        name: Bonzai-Buddy
+        api_version: '65.0'
+    git:
+        default_branch: 'main'
+        prefix_feature: 'feature/'
+        prefix_beta: 'beta/'
+        prefix_release: 'release/'
+    source_format: sfdx
+
+tasks:
+    robot:
+        options:
+            suites: robot/Bonzai-Buddy/tests
+            options:
+                outputdir: robot/Bonzai-Buddy/results
+
+    robot_testdoc:
+        options:
+            path: robot/Bonzai-Buddy/tests
+            output: robot/Bonzai-Buddy/doc/Bonzai-Buddy_tests.html
+
+    run_tests:
+        options:
+            required_org_code_coverage_percent: 75
